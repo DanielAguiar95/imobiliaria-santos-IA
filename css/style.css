@@ -1,0 +1,635 @@
+/* ==========================================================================
+   Estilo base: MOBILE FIRST
+   Base do rem: html { font-size: 62.5% } -> 1rem = 10px
+   Ex.: 1.6rem = 16px | 2.4rem = 24px | 0.1rem = 1px
+   ========================================================================== */
+
+/* Estilos Gerais */
+:root {
+    --blue: #1e7fc1;
+    --blue-dark: #166699;
+    --ink: #1c1c1c;
+    --text: #3d4450;
+    --muted: #8a909a;
+    --soft: #f3f5fa;
+    --line: #e8eaee;
+    --whats: #25d366;
+    --container: 90rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.6rem;
+    color: var(--text);
+    line-height: 1.7;
+    background: #fff;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--ink);
+    line-height: 1.15;
+    margin: 0;
+}
+
+strong {
+    font-weight: 700;
+}
+
+:focus-visible {
+    outline: 0.3rem solid var(--blue);
+    outline-offset: 0.3rem;
+}
+
+.conteudo {
+    width: min(var(--container), 100% - 4rem);
+    margin-inline: auto;
+}
+
+/* Link "Pular para o conteúdo" (visível só quando recebe foco pelo teclado) */
+.pular-conteudo {
+    position: absolute;
+    top: 0;
+    left: 1.6rem;
+    z-index: 100;
+    padding: 1.2rem 2rem;
+    background: var(--blue);
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    border-radius: 0 0 0.6rem 0.6rem;
+    transform: translateY(-100%);
+}
+
+.pular-conteudo:focus {
+    transform: translateY(0);
+}
+
+main:focus {
+    outline: none;
+}
+
+/* Botões */
+.botao {
+    display: inline-block;
+    padding: 1.2rem 2.4rem;
+    background: var(--blue);
+    color: #fff;
+    border: 0.2rem solid var(--blue);
+    border-radius: 0.4rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+.botao:hover {
+    background: var(--blue-dark);
+    border-color: var(--blue-dark);
+}
+
+.botao-contorno {
+    background: #fff;
+    color: var(--blue);
+}
+
+.botao-contorno:hover {
+    background: var(--soft);
+    color: var(--blue-dark);
+}
+
+.botao-pequeno {
+    padding: 0.9rem 1.8rem;
+    font-size: 1.3rem;
+}
+
+/* Barra superior */
+.barra-superior {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    background: var(--ink);
+    color: #b9bcc2;
+    font-size: 1.2rem;
+    text-align: center;
+    padding: 0.8rem 1.6rem;
+}
+
+.barra-superior strong {
+    color: #fff;
+}
+
+/* Cabeçalho (no mobile ele rola junto com a página; fixo só em telas maiores) */
+.cabecalho {
+    text-align: center;
+    padding: 1.2rem 1.6rem 1rem;
+    border-bottom: 0.1rem solid var(--line);
+    background: #fff;
+}
+
+.logo {
+    display: inline-block;
+    line-height: 0;
+}
+
+.logo img {
+    height: 4.8rem;
+    width: auto;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 2rem;
+    margin-top: 0.8rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.menu a:not(.botao) {
+    padding: 0.8rem 0;
+}
+
+.menu a:not(.botao):hover {
+    color: var(--blue);
+}
+
+/* Hero */
+.destaque {
+    padding-top: 4rem;
+}
+
+.destaque h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    max-width: 11em;
+    letter-spacing: -0.02em;
+}
+
+.destaque-subtitulo {
+    margin: 1.2rem 0 2.4rem;
+    color: var(--blue);
+    font-size: 1.6rem;
+}
+
+.acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.foto {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: 65% center;
+    border-radius: 0.8rem;
+    background: #d6dde6;
+}
+
+.destaque .foto {
+    margin-top: 3.2rem;
+}
+
+/* Sobre */
+.sobre {
+    padding: 5rem 0 6rem;
+}
+
+.sobre h2,
+.corretores h2 {
+    font-size: 2.8rem;
+    font-weight: 800;
+}
+
+.sobre p,
+.corretores p {
+    max-width: 36em;
+    font-size: 1.6rem;
+    margin: 1.6rem 0 0;
+}
+
+.foto-alta {
+    aspect-ratio: 3 / 2;
+    object-position: center;
+    margin-top: 3.2rem;
+}
+
+/* Serviços */
+.servicos {
+    background: var(--blue);
+    color: #fff;
+    padding: 5rem 2rem;
+    text-align: center;
+}
+
+.servicos-interno {
+    max-width: 60rem;
+    margin-inline: auto;
+}
+
+.servicos h2 {
+    color: #fff;
+    font-size: 2.8rem;
+    font-weight: 800;
+}
+
+.servicos p {
+    font-size: 1.5rem;
+    margin: 1.6rem 0 3.2rem;
+}
+
+.servicos ul {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 38rem;
+}
+
+.servicos li {
+    padding: 1.4rem 0;
+    border-top: 0.1rem solid rgba(255, 255, 255, 0.55);
+    font-weight: 700;
+    font-size: 1.7rem;
+}
+
+.servicos li:last-child {
+    border-bottom: 0.1rem solid rgba(255, 255, 255, 0.55);
+}
+
+/* Corretores */
+.corretores {
+    padding: 6rem 0 5rem;
+}
+
+.corretores .foto {
+    aspect-ratio: 16 / 9;
+    object-position: center;
+}
+
+.corretores .foto {
+    margin-bottom: 3.2rem;
+}
+
+.corretores .botao {
+    display: block;
+    margin-top: 2.4rem;
+}
+
+/* Contato */
+.contato {
+    background: var(--ink);
+    color: #fff;
+    padding: 5rem 2rem;
+}
+
+.contato-interno {
+    max-width: 62rem;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.contato h2 {
+    color: #fff;
+    font-size: 2.8rem;
+    font-weight: 800;
+}
+
+.mapa {
+    height: 25rem;
+    margin: 3rem 0 4rem;
+    border-radius: 0.8rem;
+    background: #26282c;
+}
+
+.mapa iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0.8rem;
+}
+
+.contato p {
+    font-size: 1.5rem;
+    margin: 0 0 3rem;
+}
+
+.escritorio {
+    text-align: left;
+    background: #262728;
+    border-left: 0.3rem solid var(--blue);
+    border-radius: 0.4rem;
+    padding: 1.6rem;
+    margin-bottom: 1.6rem;
+}
+
+.escritorio h3 {
+    color: #fff;
+    font-size: 1.6rem;
+}
+
+.escritorio address {
+    font-style: normal;
+    font-size: 1.3rem;
+    color: #9ca0a8;
+    margin: 0.4rem 0 1.2rem;
+}
+
+.escritorio-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.6rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.whatsapp {
+    background: var(--whats);
+    color: #0b3d1f;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.3rem;
+}
+
+.escritorio-links a:not(.whatsapp):hover {
+    color: var(--whats);
+}
+
+/* Rodapé */
+.rodape-principal {
+    background: var(--soft);
+    text-align: center;
+    padding: 3.6rem 2rem 3rem;
+    font-size: 1.3rem;
+}
+
+.rodape-principal .logo img {
+    height: 6rem;
+}
+
+.rodape-principal p {
+    margin: 1rem 0 1.8rem;
+    color: var(--text);
+}
+
+.rodape-menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.2rem 2.2rem;
+    margin-bottom: 1.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 1.3rem;
+}
+
+.rodape-menu a,
+.voltar-topo {
+    display: inline-block;
+    padding: 0.6rem 0;
+}
+
+.rodape-menu a:hover {
+    color: var(--blue);
+}
+
+.rodape-principal small {
+    display: block;
+    color: var(--muted);
+    margin: 1.8rem 0 1.2rem;
+}
+
+.voltar-topo {
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 1.3rem;
+}
+
+.rodape-inferior {
+    background: var(--ink);
+    color: #b9bcc2;
+    text-align: center;
+    padding: 1.4rem 1.6rem;
+    font-size: 1.2rem;
+}
+
+.rodape-inferior p {
+    margin: 0;
+}
+
+.rodape-inferior strong {
+    color: #fff;
+}
+
+/* ==========================================================================
+   TABLET: a partir de 481px
+   ========================================================================== */
+@media (min-width: 481px) {
+    /* Estilos Gerais */
+    .conteudo {
+        width: min(var(--container), 100% - 8rem);
+    }
+
+    .botao {
+        padding: 1.4rem 3rem;
+        font-size: 1.5rem;
+    }
+
+    .botao-pequeno {
+        padding: 1rem 2rem;
+        font-size: 1.4rem;
+    }
+
+    /* Barra superior */
+    .barra-superior {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.4rem 2.4rem;
+        font-size: 1.3rem;
+        padding: 1rem 3.2rem;
+    }
+
+    /* Cabeçalho */
+    .cabecalho {
+        padding: 1.6rem 3.2rem 1.2rem;
+    }
+
+    .logo img {
+        height: 5.6rem;
+    }
+
+    .menu {
+        gap: 0.4rem 3rem;
+        margin-top: 1rem;
+        font-size: 1.5rem;
+    }
+
+    /* Hero */
+    .destaque {
+        padding-top: 6rem;
+    }
+
+    .destaque h1 {
+        font-size: 4.4rem;
+    }
+
+    .destaque-subtitulo {
+        margin: 1.6rem 0 3.2rem;
+        font-size: 1.8rem;
+    }
+
+    .acoes {
+        flex-direction: row;
+        gap: 1.6rem;
+    }
+
+    .destaque .foto {
+        aspect-ratio: 2 / 1;
+        margin-top: 4rem;
+    }
+
+    /* Sobre */
+    .sobre {
+        padding: 7rem 0 8rem;
+    }
+
+    .sobre h2,
+    .corretores h2 {
+        font-size: 3.4rem;
+    }
+
+    .sobre p,
+    .corretores p {
+        font-size: 1.7rem;
+        margin: 2rem 0 0;
+    }
+
+    .foto-alta {
+        margin-top: 4rem;
+    }
+
+    /* Serviços */
+    .servicos {
+        padding: 7rem 4rem 6.5rem;
+    }
+
+    .servicos h2 {
+        font-size: 3.4rem;
+    }
+
+    .servicos p {
+        font-size: 1.6rem;
+        margin: 2rem 0 4rem;
+    }
+
+    .servicos ul {
+        max-width: 44rem;
+    }
+
+    .servicos li {
+        padding: 1.6rem 0;
+        font-size: 1.9rem;
+    }
+
+    /* Corretores */
+    .corretores {
+        padding: 8rem 0 7rem;
+    }
+
+    .corretores .foto {
+        margin-bottom: 4rem;
+    }
+
+    .corretores .botao {
+        display: inline-block;
+        margin-top: 3rem;
+    }
+
+    /* Contato */
+    .contato {
+        padding: 7rem 4rem;
+    }
+
+    .contato h2 {
+        font-size: 3.4rem;
+    }
+
+    .mapa {
+        height: 32rem;
+        margin: 4rem 0 5rem;
+    }
+
+    .contato p {
+        font-size: 1.6rem;
+        margin: 0 0 3.6rem;
+    }
+
+    .escritorio {
+        padding: 2rem 2.4rem;
+        margin-bottom: 2rem;
+    }
+
+    .escritorio h3 {
+        font-size: 1.8rem;
+    }
+
+    .escritorio address {
+        font-size: 1.4rem;
+    }
+
+    .escritorio-links {
+        gap: 0.8rem 2rem;
+        font-size: 1.4rem;
+    }
+
+    /* Rodapé */
+    .rodape-principal {
+        padding: 4.4rem 4rem 3.6rem;
+        font-size: 1.4rem;
+    }
+
+    .rodape-principal .logo img {
+        height: 7rem;
+    }
+
+    .rodape-menu {
+        gap: 0.4rem 3rem;
+        font-size: 1.4rem;
+    }
+
+    .voltar-topo {
+        font-size: 1.4rem;
+    }
+
+    .rodape-inferior {
+        padding: 1.8rem 3.2rem;
+        font-size: 1.3rem;
+    }
+}
