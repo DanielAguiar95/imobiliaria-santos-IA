@@ -66,6 +66,9 @@
 
         <link rel="shortcut icon" href="./img/logo.png" type="image/x-icon" />
         <link rel="stylesheet" href="./css/style.css" />
+      <meta property="og:image" content="https://bolt.new/static/og_default.png">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
     </head>
 
     <!-- Seção Topo -->
@@ -88,6 +91,16 @@
             <a href="#topo" class="logo" aria-label="Imobiliária Santos">
                 <img src="img/logo.png" alt="Imobiliária Santos" />
             </a>
+            <button
+                class="menu-abrir"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+                aria-controls="menu-mobile"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
             <nav class="menu" aria-label="Navegação Principal">
                 <a href="#sobre">Sobre</a>
                 <a href="#servicos">Serviços</a>
@@ -95,6 +108,37 @@
                 <a href="#contato" class="botao botao-pequeno">Fale conosco</a>
             </nav>
         </header>
+
+        <!-- Menu mobile (visível até 768px) -->
+        <div class="menu-overlay" id="menu-overlay"></div>
+        <nav
+            id="menu-mobile"
+            class="menu-mobile"
+            aria-label="Menu principal"
+            aria-hidden="true"
+        >
+            <div class="menu-mobile-topo">
+                <img src="img/logo.png" alt="Imobiliária Santos" />
+                <button class="menu-fechar" aria-label="Fechar menu">
+                    <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M5 5l14 14M19 5L5 19" />
+                    </svg>
+                </button>
+            </div>
+            <a href="#sobre">Sobre</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#corretores">Corretores</a>
+            <a href="#contato" class="botao">Fale conosco</a>
+        </nav>
 
         <main
             id="conteudo-principal"
@@ -342,5 +386,7 @@
                 <p>Desenvolvido por <strong>Daniel Aguiar</strong></p>
             </div>
         </footer>
+
+        <script src="./js/menu.js"></script>
     </body>
 </html>
