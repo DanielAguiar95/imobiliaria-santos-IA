@@ -2,8 +2,9 @@
 
 ## Product intent & audience
 
-- Static website (pure HTML/CSS/JS, no build tooling or dependency file) for a business with pages/links: Sobre, Serviços, Corretores, plus a "Fale conosco" contact CTA — likely an insurance brokerage or similar service site.
+- Static website (pure HTML/CSS/JS, no build tooling or dependency file) for **Imobiliária Santos**, a real estate brokerage, with pages/links: Sobre, Serviços, Corretores, plus a "Fale conosco" contact CTA.
 - Audience includes smartphone users; responsive behavior is an explicit concern.
+- Site defines its own social-share (OG/meta) images using the site's banner.
 
 ## Brand personality & voice
 
@@ -21,10 +22,11 @@
 - Multiple close mechanisms required by user: link click, X button, outside click (plus Esc as enhancement).
 - CSS organization convention (user-mandated): all media queries grouped at the end of the stylesheet, in a logical order by screen width — mobile (max-width 768px) → tablet (min-width 481px) → desktop (min-width 769px). Do not scatter media queries through the file; each block has a title comment indicating target screen.
 - Styles were reordered without changing any rules — position-only edits preserve behavior.
+- User wants the site self-branded: references to third-party platforms (e.g., Bolt) in the code were removed as inappropriate; page config had duplicated OG image lines pointing to a platform default — removed so sharing uses only the site's own banner.
 - Terminal may report missing dependency file (e.g., package.json) — harmless for this static project; ignore.
 - Watch for malformed CSS comments when editing the stylesheet; one was fixed previously.
 
 ## Open questions & assumptions
 
-- Exact business type (assumed insurance brokerage, given "Corretores") unconfirmed.
-- Site likely has a logo in the header/drawer — asset details not yet verified.
+- Business confirmed as real estate brokerage ("Imobiliária Santos"); scope of services per page not yet detailed.
+- Logo asset in header/drawer assumed but not yet verified.
